@@ -1,0 +1,86 @@
+filters:
+  and:
+    - file.inFolder("ideas")
+    - file.ext == "md"
+properties:
+  file.name:
+    displayName: Ідея
+  type:
+    displayName: Тип
+  priority:
+    displayName: Пріоритет
+  effort:
+    displayName: Зусилля
+  project:
+    displayName: Проєкт
+  categories:
+    displayName: Напрям
+  screen:
+    displayName: Екран
+  tags:
+    displayName: Теги
+views:
+  - type: table
+    name: 📥 Inbox
+    filters:
+      and:
+        - file.inFolder("ideas/inbox")
+    order:
+      - file.name
+      - type
+      - project
+      - tags
+    columnSize:
+      file.name: 169
+  - type: table
+    name: 📋 Backlog
+    filters:
+      and:
+        - file.inFolder("ideas/backlog")
+    order:
+      - file.name
+      - priority
+      - effort
+      - project
+      - categories
+  - type: table
+    name: 🟢 Active
+    filters:
+      and:
+        - file.inFolder("ideas/active")
+    order:
+      - file.name
+      - priority
+      - project
+      - screen
+      - tags
+  - type: table
+    name: 🗂 За проєктами
+    filters:
+      and:
+        - file.inFolder("ideas")
+        - not:
+            - file.inFolder("ideas/done")
+            - file.inFolder("ideas/dropped")
+    groupBy:
+      property: project
+      direction: ASC
+    order:
+      - file.name
+      - priority
+      - type
+      - categories
+  - type: table
+    name: 🧭 За напрямами
+    filters:
+      and:
+        - not:
+            - file.inFolder("ideas/done")
+            - file.inFolder("ideas/dropped")
+    groupBy:
+      property: categories
+      direction: ASC
+    order:
+      - file.name
+      - priority
+      - project

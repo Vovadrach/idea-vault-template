@@ -1,0 +1,12 @@
+# OS
+.DS_Store
+
+# Obsidian per-machine UI state (the vault is the source of truth, not these)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+
+# Generated indexes / registries (rebuilt by scripts on demand & by hooks)
+.index.json
+categories/.registry.json
+projects/.registry.json
